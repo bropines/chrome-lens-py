@@ -35,7 +35,7 @@ from . import lens_overlay_request_type_pb2 as lens__overlay__request__type__pb2
 from . import lens_overlay_text_pb2 as lens__overlay__text__pb2
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(
-    b'\n\x1flens_overlay_service_deps.proto\x12\x04lens\x1a!lens_overlay_client_context.proto\x1a\x1flens_overlay_cluster_info.proto\x1a#lens_overlay_content_metadata.proto\x1a"lens_overlay_deep_gleam_data.proto\x1a\x1blens_overlay_document.proto\x1a\x1dlens_overlay_image_crop.proto\x1a\x1dlens_overlay_image_data.proto\x1a/lens_overlay_interaction_request_metadata.proto\x1a!lens_overlay_overlay_object.proto\x1a\x1dlens_overlay_request_id.proto\x1a\x1flens_overlay_request_type.proto\x1a\x17lens_overlay_text.proto"\x8f\x01\n\x19LensOverlayRequestContext\x12.\n\nrequest_id\x18\x03 \x01(\x0b\x32\x1a.lens.LensOverlayRequestId\x12\x36\n\x0e\x63lient_context\x18\x04 \x01(\x0b\x32\x1e.lens.LensOverlayClientContextJ\x04\x08\x01\x10\x02J\x04\x08\x02\x10\x03"1\n\x16ViewportRequestContext\x12\x17\n\x0fpdf_page_number\x18\x01 \x01(\x05"\xe0\x01\n\x19LensOverlayObjectsRequest\x12\x38\n\x0frequest_context\x18\x01 \x01(\x0b\x32\x1f.lens.LensOverlayRequestContext\x12#\n\nimage_data\x18\x03 \x01(\x0b\x32\x0f.lens.ImageData\x12\x1e\n\x07payload\x18\x04 \x01(\x0b\x32\r.lens.Payload\x12>\n\x18viewport_request_context\x18\x05 \x01(\x0b\x32\x1c.lens.ViewportRequestContextJ\x04\x08\x02\x10\x03"\xb0\x01\n\x1dLensOverlayUploadChunkRequest\x12\x38\n\x0frequest_context\x18\x01 \x01(\x0b\x32\x1f.lens.LensOverlayRequestContext\x12.\n\rdebug_options\x18\x06 \x01(\x0b\x32\x17.lens.ChunkDebugOptions\x12\x10\n\x08\x63hunk_id\x18\x03 \x01(\x03\x12\x13\n\x0b\x63hunk_bytes\x18\x04 \x01(\x0c"R\n\x1eLensOverlayUploadChunkResponse\x12\x30\n\x0e\x64\x65\x62ug_metadata\x18\x02 \x01(\x0b\x32\x18.lens.ChunkDebugMetadata"?\n\x11\x43hunkDebugOptions\x12\x14\n\x0ctotal_chunks\x18\x01 \x01(\x03\x12\x14\n\x0cquery_chunks\x18\x02 \x01(\x08".\n\x12\x43hunkDebugMetadata\x12\x18\n\x10remaining_chunks\x18\x01 \x03(\x03"\xd4\x01\n\x1aLensOverlayObjectsResponse\x12,\n\x0foverlay_objects\x18\x02 \x03(\x0b\x32\x13.lens.OverlayObject\x12\x18\n\x04text\x18\x03 \x01(\x0b\x32\n.lens.Text\x12(\n\x0b\x64\x65\x65p_gleams\x18\x04 \x03(\x0b\x32\x13.lens.DeepGleamData\x12\x32\n\x0c\x63luster_info\x18\x07 \x01(\x0b\x32\x1c.lens.LensOverlayClusterInfoJ\x04\x08\x01\x10\x02J\x04\x08\x05\x10\x06J\x04\x08\x06\x10\x07"\xd1\x01\n\x1dLensOverlayInteractionRequest\x12\x38\n\x0frequest_context\x18\x01 \x01(\x0b\x32\x1f.lens.LensOverlayRequestContext\x12Q\n\x1cinteraction_request_metadata\x18\x02 \x01(\x0b\x32+.lens.LensOverlayInteractionRequestMetadata\x12#\n\nimage_crop\x18\x03 \x01(\x0b\x32\x0f.lens.ImageCrop"f\n\x1eLensOverlayInteractionResponse\x12\x18\n\x10\x65ncoded_response\x18\x03 \x01(\t\x12\x18\n\x04text\x18\x05 \x01(\x0b\x32\n.lens.TextJ\x04\x08\x01\x10\x02J\x04\x08\x02\x10\x03J\x04\x08\x04\x10\x05"\x99\x03\n\x07Payload\x12\'\n\x0crequest_type\x18\x06 \x01(\x0e\x32\x11.lens.RequestType\x12#\n\nimage_data\x18\x02 \x01(\x0b\x32\x0f.lens.ImageData\x12\x14\n\x0c\x63ontent_data\x18\x03 \x01(\x0c\x12\x14\n\x0c\x63ontent_type\x18\x04 \x01(\t\x12\x10\n\x08page_url\x18\x05 \x01(\t\x12\x37\n\x14partial_pdf_document\x18\x07 \x01(\x0b\x32\x19.lens.LensOverlayDocument\x12/\n\x10\x63ompression_type\x18\x08 \x01(\x0e\x32\x15.lens.CompressionType\x12\x36\n\x14stored_chunk_options\x18\t \x01(\x0b\x32\x18.lens.StoredChunkOptions\x12\x1e\n\x07\x63ontent\x18\n \x01(\x0b\x32\r.lens.Content\x12:\n\x10\x63ontent_metadata\x18\x0c \x01(\x0b\x32 .lens.LensOverlayContentMetadataJ\x04\x08\x01\x10\x02"d\n\x12StoredChunkOptions\x12\x1a\n\x12read_stored_chunks\x18\x01 \x01(\x08\x12\x1b\n\x13total_stored_chunks\x18\x02 \x01(\x03\x12\x15\n\ris_read_retry\x18\x03 \x01(\x08"\x87\x01\n\x07\x43ontent\x12\x13\n\x0bwebpage_url\x18\x01 \x01(\t\x12\x15\n\rwebpage_title\x18\x04 \x01(\t\x12\'\n\x0c\x63ontent_data\x18\x02 \x03(\x0b\x32\x11.lens.ContentData\x12\'\n\x0crequest_type\x18\x03 \x01(\x0e\x32\x11.lens.RequestType"\x84\x03\n\x0b\x43ontentData\x12\x33\n\x0c\x63ontent_type\x18\x01 \x01(\x0e\x32\x1d.lens.ContentData.ContentType\x12\x0c\n\x04\x64\x61ta\x18\x02 \x01(\x0c\x12/\n\x10\x63ompression_type\x18\x03 \x01(\x0e\x32\x15.lens.CompressionType\x12\x36\n\x14stored_chunk_options\x18\x04 \x01(\x0b\x32\x18.lens.StoredChunkOptions"\xc8\x01\n\x0b\x43ontentType\x12\x1c\n\x18\x43ONTENT_TYPE_UNSPECIFIED\x10\x00\x12\x14\n\x10\x43ONTENT_TYPE_PDF\x10\x01\x12\x1b\n\x17\x43ONTENT_TYPE_INNER_TEXT\x10\x02\x12\x1b\n\x17\x43ONTENT_TYPE_INNER_HTML\x10\x03\x12\'\n#CONTENT_TYPE_ANNOTATED_PAGE_CONTENT\x10\x04\x12"\n\x1e\x43ONTENT_TYPE_EARLY_PARTIAL_PDF\x10\x05*-\n\x0f\x43ompressionType\x12\x10\n\x0cUNCOMPRESSED\x10\x00\x12\x08\n\x04ZSTD\x10\x01\x42\x02H\x03\x62\x06proto3'
+    b'\n\x1flens_overlay_service_deps.proto\x12\x04lens\x1a!lens_overlay_client_context.proto\x1a\x1flens_overlay_cluster_info.proto\x1a#lens_overlay_content_metadata.proto\x1a"lens_overlay_deep_gleam_data.proto\x1a\x1blens_overlay_document.proto\x1a\x1dlens_overlay_image_crop.proto\x1a\x1dlens_overlay_image_data.proto\x1a/lens_overlay_interaction_request_metadata.proto\x1a!lens_overlay_overlay_object.proto\x1a\x1dlens_overlay_request_id.proto\x1a\x1flens_overlay_request_type.proto\x1a\x17lens_overlay_text.proto"\x8f\x01\n\x19LensOverlayRequestContext\x12.\n\nrequest_id\x18\x03 \x01(\x0b\x32\x1a.lens.LensOverlayRequestId\x12\x36\n\x0e\x63lient_context\x18\x04 \x01(\x0b\x32\x1e.lens.LensOverlayClientContextJ\x04\x08\x01\x10\x02J\x04\x08\x02\x10\x03"1\n\x16ViewportRequestContext\x12\x17\n\x0fpdf_page_number\x18\x01 \x01(\x05"\xfd\x01\n\x19LensOverlayObjectsRequest\x12\x38\n\x0frequest_context\x18\x01 \x01(\x0b\x32\x1f.lens.LensOverlayRequestContext\x12#\n\nimage_data\x18\x03 \x01(\x0b\x32\x0f.lens.ImageData\x12\x1e\n\x07payload\x18\x04 \x01(\x0b\x32\r.lens.Payload\x12>\n\x18viewport_request_context\x18\x05 \x01(\x0b\x32\x1c.lens.ViewportRequestContext\x12\x1b\n\x13process_image_async\x18\x06 \x01(\x08J\x04\x08\x02\x10\x03"\xb0\x01\n\x1dLensOverlayUploadChunkRequest\x12\x38\n\x0frequest_context\x18\x01 \x01(\x0b\x32\x1f.lens.LensOverlayRequestContext\x12.\n\rdebug_options\x18\x06 \x01(\x0b\x32\x17.lens.ChunkDebugOptions\x12\x10\n\x08\x63hunk_id\x18\x03 \x01(\x03\x12\x13\n\x0b\x63hunk_bytes\x18\x04 \x01(\x0c"R\n\x1eLensOverlayUploadChunkResponse\x12\x30\n\x0e\x64\x65\x62ug_metadata\x18\x02 \x01(\x0b\x32\x18.lens.ChunkDebugMetadata"?\n\x11\x43hunkDebugOptions\x12\x14\n\x0ctotal_chunks\x18\x01 \x01(\x03\x12\x14\n\x0cquery_chunks\x18\x02 \x01(\x08".\n\x12\x43hunkDebugMetadata\x12\x18\n\x10remaining_chunks\x18\x01 \x03(\x03"\xd4\x01\n\x1aLensOverlayObjectsResponse\x12,\n\x0foverlay_objects\x18\x02 \x03(\x0b\x32\x13.lens.OverlayObject\x12\x18\n\x04text\x18\x03 \x01(\x0b\x32\n.lens.Text\x12(\n\x0b\x64\x65\x65p_gleams\x18\x04 \x03(\x0b\x32\x13.lens.DeepGleamData\x12\x32\n\x0c\x63luster_info\x18\x07 \x01(\x0b\x32\x1c.lens.LensOverlayClusterInfoJ\x04\x08\x01\x10\x02J\x04\x08\x05\x10\x06J\x04\x08\x06\x10\x07"\xd1\x01\n\x1dLensOverlayInteractionRequest\x12\x38\n\x0frequest_context\x18\x01 \x01(\x0b\x32\x1f.lens.LensOverlayRequestContext\x12Q\n\x1cinteraction_request_metadata\x18\x02 \x01(\x0b\x32+.lens.LensOverlayInteractionRequestMetadata\x12#\n\nimage_crop\x18\x03 \x01(\x0b\x32\x0f.lens.ImageCrop"f\n\x1eLensOverlayInteractionResponse\x12\x18\n\x10\x65ncoded_response\x18\x03 \x01(\t\x12\x18\n\x04text\x18\x05 \x01(\x0b\x32\n.lens.TextJ\x04\x08\x01\x10\x02J\x04\x08\x02\x10\x03J\x04\x08\x04\x10\x05"\x99\x03\n\x07Payload\x12\'\n\x0crequest_type\x18\x06 \x01(\x0e\x32\x11.lens.RequestType\x12#\n\nimage_data\x18\x02 \x01(\x0b\x32\x0f.lens.ImageData\x12\x14\n\x0c\x63ontent_data\x18\x03 \x01(\x0c\x12\x14\n\x0c\x63ontent_type\x18\x04 \x01(\t\x12\x10\n\x08page_url\x18\x05 \x01(\t\x12\x37\n\x14partial_pdf_document\x18\x07 \x01(\x0b\x32\x19.lens.LensOverlayDocument\x12/\n\x10\x63ompression_type\x18\x08 \x01(\x0e\x32\x15.lens.CompressionType\x12\x36\n\x14stored_chunk_options\x18\t \x01(\x0b\x32\x18.lens.StoredChunkOptions\x12\x1e\n\x07\x63ontent\x18\n \x01(\x0b\x32\r.lens.Content\x12:\n\x10\x63ontent_metadata\x18\x0c \x01(\x0b\x32 .lens.LensOverlayContentMetadataJ\x04\x08\x01\x10\x02"d\n\x12StoredChunkOptions\x12\x1a\n\x12read_stored_chunks\x18\x01 \x01(\x08\x12\x1b\n\x13total_stored_chunks\x18\x02 \x01(\x03\x12\x15\n\ris_read_retry\x18\x03 \x01(\x08"\x87\x01\n\x07\x43ontent\x12\x13\n\x0bwebpage_url\x18\x01 \x01(\t\x12\x15\n\rwebpage_title\x18\x04 \x01(\t\x12\'\n\x0c\x63ontent_data\x18\x02 \x03(\x0b\x32\x11.lens.ContentData\x12\'\n\x0crequest_type\x18\x03 \x01(\x0e\x32\x11.lens.RequestType"\x84\x03\n\x0b\x43ontentData\x12\x33\n\x0c\x63ontent_type\x18\x01 \x01(\x0e\x32\x1d.lens.ContentData.ContentType\x12\x0c\n\x04\x64\x61ta\x18\x02 \x01(\x0c\x12/\n\x10\x63ompression_type\x18\x03 \x01(\x0e\x32\x15.lens.CompressionType\x12\x36\n\x14stored_chunk_options\x18\x04 \x01(\x0b\x32\x18.lens.StoredChunkOptions"\xc8\x01\n\x0b\x43ontentType\x12\x1c\n\x18\x43ONTENT_TYPE_UNSPECIFIED\x10\x00\x12\x14\n\x10\x43ONTENT_TYPE_PDF\x10\x01\x12\x1b\n\x17\x43ONTENT_TYPE_INNER_TEXT\x10\x02\x12\x1b\n\x17\x43ONTENT_TYPE_INNER_HTML\x10\x03\x12\'\n#CONTENT_TYPE_ANNOTATED_PAGE_CONTENT\x10\x04\x12"\n\x1e\x43ONTENT_TYPE_EARLY_PARTIAL_PDF\x10\x05*-\n\x0f\x43ompressionType\x12\x10\n\x0cUNCOMPRESSED\x10\x00\x12\x08\n\x04ZSTD\x10\x01\x42\x02H\x03\x62\x06proto3'
 )
 
 _globals = globals()
@@ -46,36 +46,36 @@ _builder.BuildTopDescriptorsAndMessages(
 if not _descriptor._USE_C_DESCRIPTORS:
     _globals["DESCRIPTOR"]._loaded_options = None
     _globals["DESCRIPTOR"]._serialized_options = b"H\003"
-    _globals["_COMPRESSIONTYPE"]._serialized_start = 2820
-    _globals["_COMPRESSIONTYPE"]._serialized_end = 2865
+    _globals["_COMPRESSIONTYPE"]._serialized_start = 2849
+    _globals["_COMPRESSIONTYPE"]._serialized_end = 2894
     _globals["_LENSOVERLAYREQUESTCONTEXT"]._serialized_start = 447
     _globals["_LENSOVERLAYREQUESTCONTEXT"]._serialized_end = 590
     _globals["_VIEWPORTREQUESTCONTEXT"]._serialized_start = 592
     _globals["_VIEWPORTREQUESTCONTEXT"]._serialized_end = 641
     _globals["_LENSOVERLAYOBJECTSREQUEST"]._serialized_start = 644
-    _globals["_LENSOVERLAYOBJECTSREQUEST"]._serialized_end = 868
-    _globals["_LENSOVERLAYUPLOADCHUNKREQUEST"]._serialized_start = 871
-    _globals["_LENSOVERLAYUPLOADCHUNKREQUEST"]._serialized_end = 1047
-    _globals["_LENSOVERLAYUPLOADCHUNKRESPONSE"]._serialized_start = 1049
-    _globals["_LENSOVERLAYUPLOADCHUNKRESPONSE"]._serialized_end = 1131
-    _globals["_CHUNKDEBUGOPTIONS"]._serialized_start = 1133
-    _globals["_CHUNKDEBUGOPTIONS"]._serialized_end = 1196
-    _globals["_CHUNKDEBUGMETADATA"]._serialized_start = 1198
-    _globals["_CHUNKDEBUGMETADATA"]._serialized_end = 1244
-    _globals["_LENSOVERLAYOBJECTSRESPONSE"]._serialized_start = 1247
-    _globals["_LENSOVERLAYOBJECTSRESPONSE"]._serialized_end = 1459
-    _globals["_LENSOVERLAYINTERACTIONREQUEST"]._serialized_start = 1462
-    _globals["_LENSOVERLAYINTERACTIONREQUEST"]._serialized_end = 1671
-    _globals["_LENSOVERLAYINTERACTIONRESPONSE"]._serialized_start = 1673
-    _globals["_LENSOVERLAYINTERACTIONRESPONSE"]._serialized_end = 1775
-    _globals["_PAYLOAD"]._serialized_start = 1778
-    _globals["_PAYLOAD"]._serialized_end = 2187
-    _globals["_STOREDCHUNKOPTIONS"]._serialized_start = 2189
-    _globals["_STOREDCHUNKOPTIONS"]._serialized_end = 2289
-    _globals["_CONTENT"]._serialized_start = 2292
-    _globals["_CONTENT"]._serialized_end = 2427
-    _globals["_CONTENTDATA"]._serialized_start = 2430
-    _globals["_CONTENTDATA"]._serialized_end = 2818
-    _globals["_CONTENTDATA_CONTENTTYPE"]._serialized_start = 2618
-    _globals["_CONTENTDATA_CONTENTTYPE"]._serialized_end = 2818
+    _globals["_LENSOVERLAYOBJECTSREQUEST"]._serialized_end = 897
+    _globals["_LENSOVERLAYUPLOADCHUNKREQUEST"]._serialized_start = 900
+    _globals["_LENSOVERLAYUPLOADCHUNKREQUEST"]._serialized_end = 1076
+    _globals["_LENSOVERLAYUPLOADCHUNKRESPONSE"]._serialized_start = 1078
+    _globals["_LENSOVERLAYUPLOADCHUNKRESPONSE"]._serialized_end = 1160
+    _globals["_CHUNKDEBUGOPTIONS"]._serialized_start = 1162
+    _globals["_CHUNKDEBUGOPTIONS"]._serialized_end = 1225
+    _globals["_CHUNKDEBUGMETADATA"]._serialized_start = 1227
+    _globals["_CHUNKDEBUGMETADATA"]._serialized_end = 1273
+    _globals["_LENSOVERLAYOBJECTSRESPONSE"]._serialized_start = 1276
+    _globals["_LENSOVERLAYOBJECTSRESPONSE"]._serialized_end = 1488
+    _globals["_LENSOVERLAYINTERACTIONREQUEST"]._serialized_start = 1491
+    _globals["_LENSOVERLAYINTERACTIONREQUEST"]._serialized_end = 1700
+    _globals["_LENSOVERLAYINTERACTIONRESPONSE"]._serialized_start = 1702
+    _globals["_LENSOVERLAYINTERACTIONRESPONSE"]._serialized_end = 1804
+    _globals["_PAYLOAD"]._serialized_start = 1807
+    _globals["_PAYLOAD"]._serialized_end = 2216
+    _globals["_STOREDCHUNKOPTIONS"]._serialized_start = 2218
+    _globals["_STOREDCHUNKOPTIONS"]._serialized_end = 2318
+    _globals["_CONTENT"]._serialized_start = 2321
+    _globals["_CONTENT"]._serialized_end = 2456
+    _globals["_CONTENTDATA"]._serialized_start = 2459
+    _globals["_CONTENTDATA"]._serialized_end = 2847
+    _globals["_CONTENTDATA_CONTENTTYPE"]._serialized_start = 2647
+    _globals["_CONTENTDATA_CONTENTTYPE"]._serialized_end = 2847
 # @@protoc_insertion_point(module_scope)
