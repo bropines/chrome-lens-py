@@ -395,7 +395,7 @@ def venv_redirect():
     return base, launcher
 
 
-def daemon_command(extra_args) -> list:
+def daemon_command(extra_args, *, use_venv_redirect: bool = True) -> list:
     """The command line that starts ``lens_scan <extra_args>`` in a new process.
 
     Three kinds of install can own the name ``lens_scan``:
@@ -407,6 +407,9 @@ def daemon_command(extra_args) -> list:
       For a onefile build sys.executable lives in a temp directory that is
       deleted when the launching process exits, so argv[0] (the file the user
       actually has) is the only safe thing to start.
+
+    Pass ``use_venv_redirect=False`` for commands stored outside Python (such
+    as a Windows Startup shortcut), where ``daemon_env()`` is not applied.
     """
     args = list(extra_args)
     if is_compiled():
@@ -415,7 +418,7 @@ def daemon_command(extra_args) -> list:
             candidate += ".exe"
         exe = candidate if candidate and os.path.isfile(candidate) else sys.executable
         return [exe, *args]
-    redirect = venv_redirect()
+    redirect = venv_redirect() if use_venv_redirect else None
     cmd = [redirect[0] if redirect else sys.executable]
     if _isolated():
         cmd.append("-I")

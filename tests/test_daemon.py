@@ -608,7 +608,12 @@ def test_windows_service_runs_the_supervisor_without_a_window(monkeypatch, tmp_p
     from chrome_lens_py.utils import service
 
     monkeypatch.setattr(service.sys, "platform", "win32")
-    assert runtime.SUPERVISE_FLAG in service.service_command()
+    monkeypatch.setattr(
+        runtime, "venv_redirect", lambda: ("C:/base/python.exe", "C:/venv/python.exe")
+    )
+    cmd = service.service_command()
+    assert runtime.SUPERVISE_FLAG in cmd
+    assert cmd[0] == runtime.sys.executable
 
     system32 = tmp_path / "System32"
     system32.mkdir()
@@ -629,6 +634,7 @@ def test_windows_service_runs_the_supervisor_without_a_window(monkeypatch, tmp_p
 
 def test_supervise_flag_never_reaches_the_cli(monkeypatch):
     calls = []
+    monkeypatch.setattr(runtime, "should_respawn_direct", lambda: False)
     monkeypatch.setattr(runtime, "supervise", lambda: calls.append(1) or 0)
     with pytest.raises(SystemExit) as exit_info:
         client.entry([runtime.SUPERVISE_FLAG])

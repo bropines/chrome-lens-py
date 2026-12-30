@@ -9,6 +9,8 @@
 
 Google Lens from the command line and from Python: recognise text in an image (OCR), translate it, draw the translation back onto the image, get the word coordinates. It talks to the same Protobuf endpoint as Chrome's Lens overlay.
 
+> Want raw speed, a single ~3 MB native binary, and ~3 MB of background RAM? Use **[chrome-lens-rs](https://github.com/bropines/chrome-lens-rs)** instead. Stay here if you prefer Python, overlay/manga rendering, or are feeling like a "clever little sunshine" 😉.
+
 ## 📦 Install
 
 **Windows** (PowerShell)
@@ -108,6 +110,17 @@ asyncio.run(main())
 | [docs/install.md](https://github.com/bropines/chrome-lens-py/blob/main/docs/install.md) | All install methods, updating, checksums and provenance, pinning a version, Docker. |
 | [docs/sharex.md](https://github.com/bropines/chrome-lens-py/blob/main/docs/sharex.md) | ShareX setup: the two hotkeys, uploader mode, manual setup, troubleshooting. |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each release. |
+
+## 🔗 Related projects
+
+- **[chrome-lens-rs](https://github.com/bropines/chrome-lens-rs)** — fast standalone Rust binary (`2.8–3.6 MB`), minimal RAM (`3 MB` Private), and ShareX-compatible HTTP daemon.
+- **[chrome-lens-userscript](https://github.com/bropines/chrome-lens-userscript)** — self-contained Tampermonkey userscript for in-place image translation (no server).
+- **[seenly](https://github.com/bropines/seenly)** — Kotlin Multiplatform in-place image, screenshot, manga, and screen translator (Lens protocol).
+- **[seenly-desktop](https://github.com/bropines/seenly-desktop)** — in-place Google Lens screen translator overlay for Windows games (Rust + `chrome-lens-rs`).
+- **[glossa](https://github.com/bropines/glossa)** — fast, small desktop translator in Rust (Windows, macOS, Linux) with Google Lens OCR, dictionaries, and AI translators.
+- **[google-screen-ai-wraper](https://github.com/bropines/google-screen-ai-wraper)** — Python wrapper and CLI for Google's local ScreenAI OCR.
+- **[oneocr-onnx-python](https://github.com/bropines/oneocr-onnx-python)** — pure Python + ONNX Runtime implementation of Windows 11 Snipping Tool OCR.
+- **[homebrew-tap](https://github.com/bropines/homebrew-tap)** — Homebrew tap for `lens-scan` and `chrome-lens-ocr`.
 
 ## ❤️ Support & Acknowledgments
 

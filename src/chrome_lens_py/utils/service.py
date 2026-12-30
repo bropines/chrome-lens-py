@@ -44,10 +44,14 @@ def service_command() -> List[str]:
     Windows gets the supervisor, which restarts a crashed daemon: a Startup
     shortcut, unlike launchd's KeepAlive or systemd's Restart=, does nothing
     after logon. Elsewhere the platform's own manager does that job.
+
+    A login item does not carry ``daemon_env()``, so keep the venv launcher
+    instead of redirecting to the base interpreter; the supervisor respawns
+    itself directly once it is running.
     """
     if sys.platform == "win32":
-        return runtime.daemon_command([runtime.SUPERVISE_FLAG])
-    return runtime.daemon_command(runtime.SERVICE_DAEMON_ARGS)
+        return runtime.daemon_command([runtime.SUPERVISE_FLAG], use_venv_redirect=False)
+    return runtime.daemon_command(runtime.SERVICE_DAEMON_ARGS, use_venv_redirect=False)
 
 
 # ------------------------------------------------------------------- Linux

@@ -245,6 +245,7 @@ def test_start_daemon_uses_the_service_profile_once_uploader_mode_is_set_up(stat
 def test_daemon_command_for_a_source_or_pip_install(monkeypatch):
     monkeypatch.setattr(runtime, "is_compiled", lambda: False)
     monkeypatch.setattr(runtime, "_isolated", lambda: False)
+    monkeypatch.setattr(runtime, "venv_redirect", lambda: None)
     cmd = runtime.daemon_command(["--serve", "--auto"])
     assert cmd == [sys.executable, "-m", "chrome_lens_py", "--serve", "--auto"]
 
@@ -252,6 +253,7 @@ def test_daemon_command_for_a_source_or_pip_install(monkeypatch):
 def test_daemon_command_keeps_isolated_mode_for_the_portable_build(monkeypatch):
     monkeypatch.setattr(runtime, "is_compiled", lambda: False)
     monkeypatch.setattr(runtime, "_isolated", lambda: True)
+    monkeypatch.setattr(runtime, "venv_redirect", lambda: None)
     cmd = runtime.daemon_command(["--serve"])
     assert cmd == [sys.executable, "-I", "-m", "chrome_lens_py", "--serve"]
 
@@ -663,6 +665,14 @@ def test_spawns_skip_the_venv_launcher(monkeypatch, tmp_path):
     env = runtime.daemon_env()
     assert env[runtime.VENV_LAUNCHER_ENV] == str(venv_dir / "python.exe")
     assert env[runtime.DIRECT_ENV] == "1"
+
+
+def test_daemon_command_can_keep_the_venv_launcher(monkeypatch, tmp_path):
+    # Login items run without daemon_env(), so they must invoke the venv
+    # launcher rather than the bare base interpreter.
+    _, venv_dir = _fake_venv(monkeypatch, tmp_path)
+    cmd = runtime.daemon_command(["--daemon-supervise"], use_venv_redirect=False)
+    assert cmd[0] == str(venv_dir / "python.exe")
 
 
 def test_pythonw_stays_pythonw(monkeypatch, tmp_path):
